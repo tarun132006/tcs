@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1019">
+  <title>Retail360 | Admin Dashboard</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="sidebar-scrim" id="sidebarScrim"></div>
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#overview" aria-label="Retail360 home">
+        <span class="brand-mark">R<span>360</span></span>
+        <span class="brand-name">retail<span>360</span></span>
+      </a>
+      <div class="store-switcher">
+        <span class="store-avatar">M</span>
+        <span class="store-copy"><strong>Metro Market</strong><small>Downtown store</small></span>
+        <span class="switcher-arrow">⌄</span>
+      </div>
+      <p class="nav-caption">WORKSPACE</p>
+      <nav class="main-nav">
+        <button class="nav-link active" type="button" data-target="overview"><span class="nav-icon">▦</span>Overview</button>
+        <button class="nav-link" type="button" data-target="sales"><span class="nav-icon">↗</span>Sales &amp; Reports</button>
+        <button class="nav-link" type="button" data-target="inventory"><span class="nav-icon">▤</span>Inventory <span class="nav-count">6</span></button>
+        <button class="nav-link" type="button" data-target="pos"><span class="nav-icon">▣</span>POS Terminal</button>
+        <button class="nav-link" type="button" data-target="customers"><span class="nav-icon">♙</span>Customers</button>
+      </nav>
+      <p class="nav-caption nav-caption-spaced">MANAGE</p>
+      <nav class="main-nav">
+        <button class="nav-link" type="button" data-target="alerts"><span class="nav-icon">♧</span>Notifications <span class="notification-dot"></span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <span class="help-spark">✦</span>
+          <strong>Need a hand?</strong>
+          <p>Our retail experts are one click away.</p>
+          <button type="button" id="helpButton">Visit help center <span>→</span></button>
+        </div>
+        <div class="sidebar-footer"><span class="online-dot"></span> All systems operational</div>
+      </div>
+    </aside>
+
+    <main class="main-area" id="overview">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" type="button" id="menuToggle" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><i>/</i><strong>Overview</strong></div>
+        <div class="topbar-tools">
+          <label class="search-box">
+            <span class="search-icon">⌕</span>
+            <input id="globalSearch" type="search" placeholder="Search products..." aria-label="Search inventory products">
+            <kbd>⌘ K</kbd>
+          </label>
+          <div class="notification-wrap">
+            <button class="icon-button notification-button" type="button" id="notificationButton" aria-label="Show notifications">
+              <span>♧</span><i class="notification-dot"></i>
+            </button>
+            <div class="notification-popover" id="notificationPopover" hidden>
+              <strong>You're all caught up</strong>
+              <p>New alerts will appear here.</p>
+            </div>
+          </div>
+          <span class="topbar-divider"></span>
+          <button class="profile-button" type="button" id="profileButton" aria-label="Admin profile">
+            <span class="profile-avatar">JD</span>
+            <span class="profile-copy"><strong>Jordan Davis</strong><small>Store Admin</small></span>
+            <span class="profile-arrow">⌄</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="dashboard-content">
+        <section class="page-heading">
+          <div>
+            <div class="eyebrow"><span class="live-pulse"></span> TUESDAY, OCTOBER 24, 2024</div>
+            <h1>Good morning, Jordan <span class="wave">✦</span></h1>
+            <p>Here’s what’s happening at your store today.</p>
+          </div>
+          <div class="heading-actions">
+            <button class="button button-quiet" type="button" id="dateRangeButton"><span>▦</span> Last 30 days <span class="chevron">⌄</span></button>
+            <button class="button button-primary" type="button" id="exportButton"><span>⇩</span> Export CSV</button>
+          </div>
+        </section>
+
+        <section class="stats-grid" aria-label="Store performance">
+          <article class="stat-card stat-orange">
+            <div class="stat-top"><span class="stat-label">Total revenue</span><span class="stat-icon">↗</span></div>
+            <strong>$24,680<span class="decimal">.50</span></strong>
+            <div class="stat-foot"><span class="trend positive">↗ 12.8%</span><span>vs. last month</span><span class="sparkline spark-orange">▁▃▂▅▄▆▅█▆</span></div>
+          </article>
+          <article class="stat-card stat-purple">
+            <div class="stat-top"><span class="stat-label">Total orders</span><span class="stat-icon">▣</span></div>
+            <strong>1,284</strong>
+            <div class="stat-foot"><span class="trend positive">↗ 8.2%</span><span>vs. last month</span><span class="sparkline spark-purple">▁▂▄▃▅▄▆▇█</span></div>
+          </article>
+          <article class="stat-card stat-blue">
+            <div class="stat-top"><span class="stat-label">Average order value</span><span class="stat-icon">⌁</span></div>
+            <strong>$19<span class="decimal">.22</span></strong>
+            <div class="stat-foot"><span class="trend negative">↘ 2.4%</span><span>vs. last month</span><span class="sparkline spark-blue">▂▃▅▄▆▄▃▂▃</span></div>
+          </article>
+          <article class="stat-card stat-green" id="customers">
+            <div class="stat-top"><span class="stat-label">Returning customers</span><span class="stat-icon">♙</span></div>
+            <strong>38<span class="decimal">.6%</span></strong>
+            <div class="stat-foot"><span class="trend positive">↗ 4.6%</span><span>vs. last month</span><span class="sparkline spark-green">▁▂▃▂▄▅▆▅█</span></div>
+          </article>
+        </section>
+
+        <div class="content-grid">
+          <div class="left-column">
+            <section class="panel sales-panel" id="sales">
+              <div class="panel-heading">
+                <div><h2>Sales overview</h2><p>Track how your store is performing</p></div>
+                <button class="select-button" type="button" id="salesPeriodButton">Monthly <span>⌄</span></button>
+              </div>
+              <div class="sales-summary">
+                <div><span class="summary-label">Net sales</span><strong>$24,680.50</strong></div>
+                <span class="summary-change"><b>↗ 12.8%</b> vs previous period</span>
+                <div class="chart-legend"><span><i class="legend-dot orange-dot"></i>This period</span><span><i class="legend-dot muted-dot"></i>Last period</span></div>
+              </div>
+              <div class="sales-chart" role="img" aria-label="Sales chart showing an upward trend from September to October">
+                <div class="chart-y-labels"><span>$8k</span><span>$6k</span><span>$4k</span><span>$2k</span><span>$0</span></div>
+                <div class="chart-plot">
+                  <div class="chart-grid-lines"><i></i><i></i><i></i><i></i><i></i></div>
+                  <svg class="line-chart" viewBox="0 0 760 180" preserveAspectRatio="none" aria-hidden="true">
+                    <defs><linearGradient id="salesFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#ff7a1a" stop-opacity=".24"/><stop offset="100%" stop-color="#ff7a1a" stop-opacity="0"/></linearGradient></defs>
+                    <path class="chart-area" d="M0 137 C35 128 52 132 76 117 S119 124 152 108 S190 121 228 99 S266 101 304 88 S342 105 380 78 S418 90 456 72 S494 77 532 56 S570 74 608 50 S646 58 684 38 S724 42 760 24 L760 180 L0 180 Z"/>
+                    <path class="chart-line" d="M0 137 C35 128 52 132 76 117 S119 124 152 108 S190 121 228 99 S266 101 304 88 S342 105 380 78 S418 90 456 72 S494 77 532 56 S570 74 608 50 S646 58 684 38 S724 42 760 24"/>
+                    <circle cx="456" cy="72" r="5" class="chart-point"/>
+                  </svg>
+                  <div class="chart-x-labels"><span>Sep 25</span><span>Sep 30</span><span>Oct 5</span><span>Oct 10</span><span>Oct 15</span><span>Oct 20</span><span>Oct 24</span></div>
+                </div>
+              </div>
+            </section>
+
+            <div class="analytics-grid">
+              <section class="panel channel-panel">
+                <div class="panel-heading"><div><h2>Sales by channel</h2><p>Where your customers shop</p></div></div>
+                <div class="channel-content">
+                  <div class="donut-chart" role="img" aria-label="Sales by channel: in-store 52 percent, online 32 percent, social 16 percent"><div class="donut-center"><strong>$24.6k</strong><small>Total sales</small></div></div>
+                  <div class="channel-legend">
+                    <div><i class="legend-dot orange-dot"></i><span>In-store</span><strong>52% <small>$12,833</small></strong></div>
+                    <div><i class="legend-dot purple-dot"></i><span>Online</span><strong>32% <small>$7,898</small></strong></div>
+                    <div><i class="legend-dot blue-dot"></i><span>Social</span><strong>16% <small>$3,949</small></strong></div>
+                  </div>
+                </div>
+              </section>
+              <section class="panel inventory-panel" id="inventory">
+                <div class="inventory-heading">
+                  <div><h2>Top inventory</h2><p>Your best-selling products</p></div>
+                  <button class="text-button" type="button" id="viewInventoryButton">View all <span>→</span></button>
+                </div>
+                <div class="inventory-tabs" role="group" aria-label="Filter inventory">
+                  <button class="tab-button active" type="button" data-filter="all">All <span>6</span></button>
+                  <button class="tab-button" type="button" data-filter="low">Low stock <span>2</span></button>
+                  <button class="tab-button" type="button" data-filter="out">Out of stock <span>1</span></button>
+                </div>
+                <div class="table-wrap">
+                  <table class="inventory-table">
+                    <thead><tr><th>PRODUCT</th><th>PRICE</th><th>STOCK</th><th>SOLD</th></tr></thead>
+                    <tbody id="inventoryRows">
+                      <tr data-name="Cloud Knit Sweater" data-stock="healthy"><td><span class="product-cell"><i class="product-thumb thumb-sweater">✦</i><span><strong>Cloud Knit Sweater</strong><small>Apparel · SKU 4821</small></span></span></td><td>$58.00</td><td><span class="stock-pill healthy">42 in stock</span></td><td>128</td></tr>
+                      <tr data-name="Ceramic Pour-over Set" data-stock="low"><td><span class="product-cell"><i class="product-thumb thumb-ceramic">◒</i><span><strong>Ceramic Pour-over Set</strong><small>Home · SKU 3904</small></span></span></td><td>$36.00</td><td><span class="stock-pill low">8 left</span></td><td>96</td></tr>
+                      <tr data-name="Everyday Tote" data-stock="healthy"><td><span class="product-cell"><i class="product-thumb thumb-tote">▱</i><span><strong>Everyday Tote</strong><small>Accessories · SKU 2217</small></span></span></td><td>$24.00</td><td><span class="stock-pill healthy">64 in stock</span></td><td>84</td></tr>
+                      <tr data-name="Amber Glass Candle" data-stock="low"><td><span class="product-cell"><i class="product-thumb thumb-candle">♨</i><span><strong>Amber Glass Candle</strong><small>Home · SKU 7058</small></span></span></td><td>$28.00</td><td><span class="stock-pill low">5 left</span></td><td>72</td></tr>
+                      <tr data-name="Weekend Ceramic Mug" data-stock="out"><td><span class="product-cell"><i class="product-thumb thumb-mug">☕</i><span><strong>Weekend Ceramic Mug</strong><small>Home · SKU 6412</small></span></span></td><td>$18.00</td><td><span class="stock-pill out">Out of stock</span></td><td>61</td></tr>
+                      <tr data-name="Linen Market Shirt" data-stock="healthy"><td><span class="product-cell"><i class="product-thumb thumb-shirt">◈</i><span><strong>Linen Market Shirt</strong><small>Apparel · SKU 1846</small></span></span></td><td>$42.00</td><td><span class="stock-pill healthy">27 in stock</span></td><td>54</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="empty-state" id="inventoryEmpty" hidden>No products match this filter.</div>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <aside class="right-column">
+            <section class="panel pos-panel" id="pos">
+              <div class="panel-heading pos-heading"><div><h2>POS terminal</h2><p><span class="terminal-dot"></span> Register #01 · Ready</p></div></div>
+              <div class="terminal-products">
+                <div class="terminal-label">QUICK ADD <span>Tap a product to add</span></div>
+                <div class="quick-products" id="quickProducts">
+                  <button class="quick-product" type="button" data-product="sweater"><i class="product-thumb thumb-sweater">✦</i><span><strong>Cloud Knit</strong><small>$58.00</small></span><b>+</b></button>
+                  <button class="quick-product" type="button" data-product="tote"><i class="product-thumb thumb-tote">▱</i><span><strong>Everyday Tote</strong><small>$24.00</small></span><b>+</b></button>
+                  <button class="quick-product" type="button" data-product="candle"><i class="product-thumb thumb-candle">♨</i><span><strong>Amber Candle</strong><small>$28.00</small></span><b>+</b></button>
+                  <button class="quick-product" type="button" data-product="mug"><i class="product-thumb thumb-mug">☕</i><span><strong>Ceramic Mug</strong><small>$18.00</small></span><b>+</b></button>
+                </div>
+              </div>
+              <div class="cart-header"><strong>Current order</strong><span id="cartCount">0 items</span></div>
+              <div class="cart-items" id="cartItems"><div class="cart-empty">Your cart is waiting<br><small>Tap a product above to get started</small></div></div>
+              <div class="cart-totals">
+                <div><span>Subtotal</span><strong id="subtotalValue">$0.00</strong></div>
+                <div><span>Tax <small>(8%)</small></span><strong id="taxValue">$0.00</strong></div>
+                <div class="total-row"><span>Total</span><strong id="totalValue">$0.00</strong></div>
+              </div>
+              <div class="payment-label">PAYMENT METHOD</div>
+              <div class="payment-methods" role="group" aria-label="Select payment method">
+                <button class="payment-option active" type="button" data-payment="card"><span>▣</span> Card</button>
+                <button class="payment-option" type="button" data-payment="cash"><span>＄</span> Cash</button>
+                <button class="payment-option" type="button" data-payment="other"><span>···</span> Other</button>
+              </div>
+              <button class="checkout-button" type="button" id="checkoutButton" disabled>Charge <span id="chargeAmount">$0.00</span><b>→</b></button>
+              <p class="checkout-message" id="checkoutMessage" aria-live="polite"></p>
+            </section>
+            <section class="panel alerts-panel" id="alerts">
+              <div class="panel-heading"><div><h2>Alerts &amp; updates</h2><p>Stay on top of what needs attention</p></div><span class="alert-counter">3</span></div>
+              <div class="alert-list">
+                <article class="alert-item alert-warning"><span class="alert-icon">!</span><div><strong>Low stock alert</strong><p>Ceramic Pour-over Set is running low.</p><small>12 min ago</small></div><button class="alert-dismiss" type="button" aria-label="Dismiss low stock alert">×</button></article>
+                <article class="alert-item alert-success"><span class="alert-icon">✓</span><div><strong>Daily goal reached</strong><p>You’ve hit 80% of today’s sales goal.</p><small>1 hr ago</small></div><button class="alert-dismiss" type="button" aria-label="Dismiss sales goal alert">×</button></article>
+                <article class="alert-item alert-info"><span class="alert-icon">↗</span><div><strong>New online order</strong><p>Order #RT-2841 · $86.00</p><small>2 hrs ago</small></div><button class="alert-dismiss" type="button" aria-label="Dismiss new order alert">×</button></article>
+              </div>
+              <button class="all-alerts-button" type="button" id="allAlertsButton">View all notifications <span>→</span></button>
+            </section>
+          </aside>
+        </div>
+        <footer class="dashboard-footer"><span>© 2024 Retail360</span><span>Made for the people behind the counter <b>♥</b></span><a href="#overview">Back to top ↑</a></footer>
+      </div>
+    </main>
+  </div>
+  <script src="./script.js" defer></script>
+</body>
+</html>
